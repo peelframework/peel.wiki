@@ -1,0 +1,1 @@
+General instructions for Maven deployment [can be found here](http://central.sonatype.org/pages/apache-maven.html#javadoc-and-sources-attachments).
