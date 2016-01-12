@@ -15,7 +15,7 @@ See [the GitHub Jekyll documentation](https://help.github.com/articles/using-jek
 
 ### Fun with Linux
 
-You'll need Ruby 2.0+ (bin + dev packages) as well as the `bundler` package in order to run as the GitHub documentation suggests. If you (like @aalexandrov) are running Ubuntu 14.04 LTS, you will find out that merely executing
+You'll need Ruby 2.0+ (bin + dev packages) as well as the `bundler` package in order to run as the GitHub documentation suggests. If you are running Ubuntu 14.04 LTS, you will find out that merely executing
 
 ```bash
 sudo apt-get install ruby2.0 ruby2.0-dev bundler
