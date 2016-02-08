@@ -43,6 +43,14 @@ gem install jekyll-redirect-from
 
 from the `gh-pages` root folder.
 
+Keep your gems up to date with
+
+```bash
+bundle update
+```
+
+as discussed in the ["Keeping Jekyll up to date" section of the GitHub Jekyll documentation](https://help.github.com/articles/using-jekyll-with-pages/#keeping-jekyll-up-to-date).
+
 ### Local Preview
 
 Once you've managed to install the required Ruby bundles, you can preview the website locally with
