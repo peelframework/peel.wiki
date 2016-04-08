@@ -1,1 +1,50 @@
 General instructions for Maven deployment [can be found here](http://central.sonatype.org/pages/apache-maven.html).
+
+## Release Workflow
+
+Assuming the following variables
+
+```bash
+export DEV_VER="1.0-SNAPSHOT" # development version
+export REL_VER="1.0.0-rc1"    # next release version
+```
+
+**Step 1.** Bump up the project version.
+
+```bash
+mvn clean
+mvn versions:set -DnewVersion=$REL_VER
+mvn versions:commit
+find -name pom.xml | xargs sed -i "s|<peel.version>$DEV_VER<\/peel.version>|<peel.version>$REL_VER<\/peel.version>|g"
+git commit -am "Bumping up version to v$REL_VER."
+```
+
+**Step 2.** Tag the release.
+
+```bash
+git tag "v$REL_VER"
+```
+
+**Step 3.** Deploy the release to Sonatype.
+
+```bash
+mvn clean deploy -P release
+```
+
+**Step 4.** Revert the development version.
+
+```bash
+mvn clean
+mvn versions:set -DnewVersion=$DEV_VER
+mvn versions:commit
+find -name pom.xml | xargs sed -i "s|<peel.version>$REL_VER<\/peel.version>|<peel.version>$DEV_VER<\/peel.version>|g"
+git commit -am "Reverting version to $DEV_VER."
+```
+
+**Step 5.** Push the new commits online.
+
+```bash
+git push stratosphere master --tags
+```
+
+**Step 6.** Update [the `current_version` in the webiste `_config.yml`](https://github.com/stratosphere/peel/blob/gh-pages/_config.yml#L5).
