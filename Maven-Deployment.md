@@ -16,7 +16,7 @@ mvn clean
 mvn versions:set -DnewVersion=$REL_VER
 mvn versions:commit
 find -name pom.xml | xargs sed -i "s|<peel.version>$DEV_VER<\/peel.version>|<peel.version>$REL_VER<\/peel.version>|g"
-git commit -am "Bumping up version to v$REL_VER."
+git commit -am "Bumping up the project version to v$REL_VER."
 ```
 
 **Step 2.** Tag the release.
@@ -38,7 +38,7 @@ mvn clean
 mvn versions:set -DnewVersion=$DEV_VER
 mvn versions:commit
 find -name pom.xml | xargs sed -i "s|<peel.version>$REL_VER<\/peel.version>|<peel.version>$DEV_VER<\/peel.version>|g"
-git commit -am "Reverting version to $DEV_VER."
+git commit -am "Reverting the project version to $DEV_VER."
 ```
 
 **Step 5.** Push the new commits online.
