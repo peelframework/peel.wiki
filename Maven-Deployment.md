@@ -27,9 +27,15 @@ git tag "v$REL_VER"
 
 **Step 3.** Deploy the release to Sonatype.
 
+First, clean and deploy to Sonatype using the `release` profile. 
+
 ```bash
 mvn clean deploy -P release
 ```
+
+After that, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgpeelframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
+
+Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
 
 **Step 4.** Revert the development version.
 
