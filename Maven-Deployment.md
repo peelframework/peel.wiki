@@ -14,7 +14,6 @@ export REL_VER="1.0.0-rc1"    # next release version
 ```bash
 mvn clean
 mvn versions:set -DnewVersion=$REL_VER
-mvn versions:commit
 find -name pom.xml | xargs sed -i "s|<peel.version>$DEV_VER<\/peel.version>|<peel.version>$REL_VER<\/peel.version>|g"
 git commit -am "Bumping up the project version to v$REL_VER."
 ```
@@ -41,8 +40,7 @@ Check [the official "Deployment Releasing" documentation from Sonatype](http://c
 
 ```bash
 mvn clean
-mvn versions:set -DnewVersion=$DEV_VER
-mvn versions:commit
+mvn versions:revert
 find -name pom.xml | xargs sed -i "s|<peel.version>$REL_VER<\/peel.version>|<peel.version>$DEV_VER<\/peel.version>|g"
 git commit -am "Reverting the project version to $DEV_VER."
 ```
