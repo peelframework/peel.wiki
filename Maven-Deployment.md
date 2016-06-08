@@ -36,7 +36,7 @@ After that, login to the [Sonatype Repository Manager](https://oss.sonatype.org/
 
 Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
 
-For Step 6, it makes sense to save the `peel-empty-bundle-1.0.0-rc4.tar.gz` build artifact on the side.
+For Step 6, it makes sense to save the `peel-empty-bundle-$REL_VER.tar.gz` build artifact on the side.
 
 **Step 4.** Revert the development version.
 
