@@ -53,6 +53,6 @@ git commit -am "Reverting the project version to $DEV_VER."
 git push stratosphere master --tags
 ```
 
-Attach the `peel-empty-bundle-1.0.0-rc4.tar.gz` build artifact to the release.
+Attach the `peel-empty-bundle-$REL_VER.tar.gz` build artifact to the release.
 
 **Step 6.** Update [the `current_version` in the webiste `_config.yml`](https://github.com/stratosphere/peel/blob/gh-pages/_config.yml#L5).
