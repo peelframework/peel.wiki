@@ -1,5 +1,24 @@
 General instructions for Maven deployment [can be found here](http://central.sonatype.org/pages/apache-maven.html).
 
+## Preparation
+
+Gnome users with gnupg2 > 2.1 will have to add the following code snippet to their `.bashrc` in order to avoid re-entering the gpg password multiple times when signing the release artifacts.
+
+```bash
+# entries required by gpg-agent
+# see http://manpages.ubuntu.com/manpages/xenial/man1/gpg-agent.1.html
+# see https://bugzilla.redhat.com/show_bug.cgi?id=1221234
+function gpg-update() {
+    GPG_TTY=$(tty)
+    GPG_PID=$(pidof gpg-agent)
+    GPG_AGENT_INFO=${HOME}/.gnupg/S.gpg-agent:$GPG_PID:1
+    export GPG_TTY
+    export GPG_AGENT_INFO
+}
+
+gpg-update
+```
+
 ## Release Workflow
 
 Assuming the following variables
