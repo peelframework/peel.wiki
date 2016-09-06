@@ -69,7 +69,7 @@ git commit -am "Reverting the project version to $DEV_VER."
 **Step 5.** Push the new commits online.
 
 ```bash
-git push stratosphere master --tags
+git push upstream master --tags
 ```
 
 Attach the `peel-empty-bundle-$REL_VER.tar.gz` build artifact to the release.
