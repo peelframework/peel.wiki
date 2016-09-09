@@ -19,6 +19,18 @@ function gpg-update() {
 gpg-update
 ```
 
+If you see the following message:
+
+```
+Enter passphrase: can't connect to `/home/alexander/.gnupg/S.gpg-agent': No such file or directory
+```
+
+verify that your `gpg-agent` is running. If not, start with as follows
+
+```bash
+eval $(gpg-agent --daemon)
+```
+
 ## Release Workflow
 
 Assuming the following variables
@@ -57,6 +69,10 @@ Check [the official "Deployment Releasing" documentation from Sonatype](http://c
 
 For Step 6, it makes sense to save the `peel-empty-bundle-$REL_VER.tar.gz` build artifact on the side.
 
+```bash
+find -type f -name "peel-empty-bundle-$REL_VER.tar.gz" | xargs -I{} cp {} ~/Downloads/.
+```
+
 **Step 4.** Revert the development version.
 
 ```bash
@@ -72,6 +88,6 @@ git commit -am "Reverting the project version to $DEV_VER."
 git push upstream master --tags
 ```
 
-Attach the `peel-empty-bundle-$REL_VER.tar.gz` build artifact to the release.
+Attach the `~/Downloads/peel-empty-bundle-$REL_VER.tar.gz` build artifact to the release.
 
 **Step 6.** Update [the `current_version` in the webiste `_config.yml`](https://github.com/stratosphere/peel/blob/gh-pages/_config.yml#L5).
