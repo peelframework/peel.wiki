@@ -24,8 +24,8 @@ gpg-update
 Assuming the following variables
 
 ```bash
-export DEV_VER="1.0-SNAPSHOT" # development version
-export REL_VER="1.0.0-rc1"    # next release version
+export DEV_VER="1.1-SNAPSHOT" # development version
+export REL_VER="1.1.1"        # next release version
 ```
 
 **Step 1.** Bump up the project version.
