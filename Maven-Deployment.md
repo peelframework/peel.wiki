@@ -90,5 +90,3 @@ git push upstream master --tags
 ```
 
 Attach the `~/Downloads/peel-empty-bundle-$REL_VER.tar.gz` build artifact to the release.
-
-**Step 6.** Update [the `current_version` in the webiste `_config.yml`](https://github.com/stratosphere/peel/blob/gh-pages/_config.yml#L5).
