@@ -64,7 +64,41 @@ First, clean and deploy to Sonatype using the `release` profile.
 mvn clean deploy -P release
 ```
 
-After that, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgpeelframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
+At the end of the run, you will see a line looking as follows:
+
+```
+[INFO]  * Closing staging repository with ID "orgpeelframework-1234".
+```
+
+Other people can test the repository after adding the following code snippet to their `~/.m2/settings.xml`:
+
+```xml
+<profiles>
+  <profile>
+    <id>peel-staging</id>
+    <activation><activeByDefault>true</activeByDefault></activation>
+    <repositories>
+      <repository>
+        <id>peel-staging</id>
+        <url>https://oss.sonatype.org/content/repositories/orgpeelframework-1234</url>
+        <releases><enabled>true</enabled></releases>
+        <snapshots><enabled>false</enabled></snapshots>
+      </repository>
+    </repositories>
+  </profile>
+</profiles>
+```
+
+Upon inspecting the staged repository, you have either verified that everything is fine and can proceed with releasing it, or you have found a problem and want to drop it. To do this from the command line, execute
+
+```bash
+# to release the staged repository (after validating that it works)
+mvn nexus-staging:release -DstagingRepositoryId=orgpeelframework-1234 
+# to drop the staged repository (e.g., if you found an issue)
+mvn nexus-staging:drop -DstagingRepositoryId=orgpeelframework-1234 
+```
+
+Alternatively, login to the [Sonatype Repository Manager](https://oss.sonatype.org/) and open the [the "Staging Repositories" tab](https://oss.sonatype.org/#stagingRepositories). You should see an `orgpeelframework` staging repository containing the deployed release. Select the repository and click the *release* action from the menu in the top pane.
 
 Check [the official "Deployment Releasing" documentation from Sonatype](http://central.sonatype.org/pages/releasing-the-deployment.html) for a step-by-step description with screenshots.
 
